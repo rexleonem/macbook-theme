@@ -197,21 +197,5 @@ if [[ ! -d "$EXT_DIR" ]]; then
   rm -rf "$TMP"
   warn "GNOME Shell must be reloaded (log out and back in once) before the shell theme activates."
 fi
-# Apply MacBook dock/window animation hotfix to User Themes extension
-if [[ -f "$SRC/src/extension/macbook-animations-inject.js" ]]; then
-  cp "$SRC/src/extension/macbook-animations-inject.js" "$EXT_DIR/macbook-animations.js"
-  cp "$SRC/src/extension/user-theme-extension.patched.js" "$EXT_DIR/extension.js"
-fi
-
-# 10. Install MacBook Animations GNOME Shell extension
-ANIM_UUID="macbook-animations@macbook-theme.local"
-ANIM_DIR="$HOME/.local/share/gnome-shell/extensions/$ANIM_UUID"
-log "Installing MacBook Animations shell extension"
-rm -rf "$ANIM_DIR"
-mkdir -p "$ANIM_DIR"
-cp "$SRC/src/extension/metadata.json" "$SRC/src/extension/extension.js" \
-   "$SRC/src/extension/prefs.js" "$ANIM_DIR/"
-cp -r "$SRC/src/extension/schemas" "$ANIM_DIR/"
-glib-compile-schemas "$ANIM_DIR/schemas"
 
 log "Installation complete. Run ./apply.sh to activate."

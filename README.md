@@ -1,6 +1,6 @@
 # MacBook Theme for Ubuntu (GNOME)
 
-A custom, original macOS-inspired desktop theme built from scratch for Ubuntu 26.04 / GNOME 50 on Wayland. No sudo, no third-party theme forks — just layered CSS, original generated SVG/icon artwork, wallpapers, a light/dark sync daemon, and a small animation extension.
+A custom, original macOS-inspired desktop theme built from scratch for Ubuntu 26.04 / GNOME 50 on Wayland. No sudo, no third-party theme forks — just layered CSS, original generated SVG/icon artwork, wallpapers, and a light/dark sync daemon.
 
 > **About Apple assets:** Apple's SF Pro / SF Mono fonts and macOS icon artwork are proprietary and are not redistributed here. This theme uses the closest freely licensed equivalents (Geist / Geist Mono) and original SVG recreations of the macOS design language.
 
@@ -15,7 +15,6 @@ A custom, original macOS-inspired desktop theme built from scratch for Ubuntu 26
 | Top bar & overview | GNOME Shell CSS (User Themes extension) — frosted translucent bar, Geist typography, rounded menus |
 | Icons | 49 original macOS-style SVGs: blue folders, trash/drive, squircle app icons (Finder/Files, Terminal, Settings, Chrome, Firefox, Opencode, Claude, Calendar, Photos, Music, App Center, …) and SF Symbols-like menu bar status icons; inherits Yaru for the rest |
 | Fonts | **Geist** (UI/display) and **Geist Mono** (terminal), SIL OFL 1.1 — close open-source matches for SF Pro / SF Mono, with Inter as fallback |
-| macOS animations | Custom `MacBook Animations` GNOME Shell extension: proximity-based **Dock magnification** (Gaussian falloff + eased scale/lift), **Genie-style minimize** into the dock icon, **spring window open/close**, plus CSS easing on menus, dock and overview |
 
 ## Install & activate
 
@@ -28,17 +27,7 @@ cd macbook-theme
 
 ### One-time shell reload
 
-GNOME Shell loads user extensions only at startup. Log out and back in once after installing so the *User Themes* and *MacBook Animations* extensions load. Shell CSS is already active if you previously logged out; the animations extension activates on the next login.
-
-## Customizing animations
-
-Open the extension preferences:
-
-```bash
-gnome-extensions prefs macbook-animations@macbook-theme.local
-```
-
-Toggles: Dock magnification, peak magnification (1.0–1.7×), Genie-style minimize, and spring window animations.
+GNOME Shell loads user extensions only at startup. Log out and back in once after installing so the *User Themes* extension loads (shell top bar/overview theme). Everything else is active immediately.
 
 ## Switching light / dark
 
