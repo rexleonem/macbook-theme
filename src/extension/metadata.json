@@ -1,0 +1,9 @@
+{
+  "name": "MacBook Animations",
+  "description": "macOS-style dock magnification, genie-like minimize and spring window animations",
+  "uuid": "macbook-animations@macbook-theme.local",
+  "shell-version": ["50"],
+  "version": 1,
+  "settings-schema": "org.gnome.shell.extensions.macbook-animations",
+  "url": "https://github.com/rexleonem/macbook-theme"
+}

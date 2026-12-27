@@ -1,0 +1,41 @@
+/* MacBook theme — macOS Sequoia dark palette */
+
+@define-color macbook_accent #0a84ff;
+@define-color macbook_accent_fg #ffffff;
+@define-color macbook_bg #1e1e20;
+@define-color macbook_view #1c1c1e;
+@define-color macbook_header #2c2c2e;
+@define-color macbook_sidebar #252527;
+@define-color macbook_popover #323235;
+@define-color macbook_button #3a3a3d;
+@define-color macbook_button_hover #46464a;
+@define-color macbook_button_active #303033;
+@define-color macbook_entry #2c2c2f;
+@define-color macbook_border rgba(255, 255, 255, 0.12);
+@define-color macbook_entry_border rgba(255, 255, 255, 0.16);
+@define-color macbook_shadow rgba(0, 0, 0, 0.45);
+@define-color macbook_text #f5f5f7;
+@define-color macbook_text_dim #98989d;
+@define-color macbook_selected #0a84ff;
+@define-color macbook_selected_fg #ffffff;
+
+@define-color macbook_red #ff5f57;
+@define-color macbook_yellow #febc2e;
+@define-color macbook_green #28c840;
+@define-color macbook_red_border #e0443e;
+@define-color macbook_yellow_border #dea123;
+@define-color macbook_green_border #1aab29;
+
+/* Alias standard GTK3 named colors */
+@define-color theme_bg_color @macbook_bg;
+@define-color theme_fg_color @macbook_text;
+@define-color theme_text_color @macbook_text;
+@define-color theme_base_color @macbook_view;
+@define-color theme_selected_bg_color @macbook_selected;
+@define-color theme_selected_fg_color @macbook_selected_fg;
+@define-color theme_button_color @macbook_button;
+@define-color theme_tooltip_bg_color @macbook_popover;
+@define-color theme_tooltip_fg_color @macbook_text;
+@define-color theme_border_color @macbook_border;
+@define-color insensitive_bg_color @macbook_sidebar;
+@define-color insensitive_fg_color @macbook_text_dim;

@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=MacBook Theme Sync
+Comment=Keep MacBook theme light/dark variants in sync with GNOME
+Exec=python3 %h/.local/bin/macbook-theme-sync.py
+Hidden=false
+NoDisplay=true
+X-GNOME-Autostart-enabled=true

@@ -1,0 +1,240 @@
+/* MacBook Shell theme — shared rules (GNOME Shell 50) */
+
+#panel,
+.panel {
+  height: 28px;
+  background-color: @shell_bg;
+  background-image: none;
+  color: @shell_fg;
+  border-bottom: 1px solid @shell_border;
+  box-shadow: none;
+  font-family: Geist, Inter, "Ubuntu Sans", sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+#panel .panel-button,
+.panel .panel-button {
+  color: @shell_fg;
+  padding: 0 10px;
+  border-radius: 6px;
+  transition-duration: 120ms;
+}
+
+#panel .panel-button:hover,
+#panel .panel-button:active,
+#panel .panel-button:focus,
+#panel .panel-button:checked {
+  background-color: @shell_hover;
+  color: @shell_fg;
+  box-shadow: none;
+}
+
+#panel .panel-button .clock,
+#panel .clock {
+  font-weight: 600;
+  font-size: 12px;
+}
+
+#panel .panel-separator {
+  background-color: @shell_border;
+  margin: 6px 2px;
+  min-height: 14px;
+  min-width: 1px;
+}
+
+#panel .panel-status-indicators-box,
+#panel .panel-status-menu-box {
+  spacing: 2px;
+}
+
+/* Dock / Ubuntu Dock */
+#dash,
+.dash-background {
+  background-color: @shell_dock_bg;
+  background-image: none;
+  border: 1px solid @shell_border;
+  border-radius: 18px;
+  box-shadow: 0 8px 28px @shell_shadow;
+  padding: 6px 8px;
+}
+
+.dash-item-container {
+  padding: 0 2px;
+}
+
+.dash-item,
+.dash-icon {
+  border-radius: 12px;
+}
+
+.dash-item:focus .dash-item-container,
+.dash-item .dash-item-container:hover {
+  background-color: @shell_hover;
+}
+
+.running-dot-indicator,
+.dash-item .running-dot {
+  background-color: @shell_accent;
+  border-radius: 999px;
+}
+
+/* Overview & workspace switcher */
+.overview,
+#overview {
+  background-color: rgba(0, 0, 0, 0.35);
+}
+
+.overview-controls {
+  padding-bottom: 12px;
+}
+
+.search-entry,
+.search-entry:focus {
+  background-color: @shell_bg_solid;
+  color: @shell_fg;
+  border: 1px solid @shell_border;
+  border-radius: 10px;
+  box-shadow: 0 6px 20px @shell_shadow;
+  padding: 8px 14px;
+  font-family: Geist, Inter, "Ubuntu Sans", sans-serif;
+  font-size: 13px;
+}
+
+.workspace-thumbnails,
+.workspace-thumbnail {
+  background-color: @shell_bg;
+  border: 1px solid @shell_border;
+  border-radius: 8px;
+}
+
+.workspace-thumbnail-selected {
+  border: 2px solid @shell_accent;
+}
+
+.window-caption {
+  background-color: @shell_bg_solid;
+  color: @shell_fg;
+  border: 1px solid @shell_border;
+  border-radius: 8px;
+  font-family: Geist, Inter, "Ubuntu Sans", sans-serif;
+  font-size: 12px;
+  padding: 5px 10px;
+  box-shadow: 0 4px 14px @shell_shadow;
+}
+
+/* Menus, popovers & notifications */
+.popup-menu,
+.popup-menu-content {
+  background-color: @shell_bg_solid;
+  color: @shell_fg;
+  border: 1px solid @shell_border;
+  border-radius: 11px;
+  box-shadow: 0 12px 36px @shell_shadow;
+  padding: 6px;
+}
+
+.popup-menu-item,
+.popup-menu-item:focus,
+.popup-menu-item:hover {
+  background-color: transparent;
+  color: @shell_fg;
+  border-radius: 7px;
+  padding: 7px 10px;
+}
+
+.popup-menu-item:active,
+.popup-menu-item:focus:hover,
+.popup-menu-item:hover:active {
+  background-color: @shell_accent;
+  color: #ffffff;
+}
+
+.popup-separator-menu-item {
+  background-color: @shell_border;
+  height: 1px;
+  margin: 4px 8px;
+}
+
+.calendar,
+.calendar-date,
+.event,
+.message,
+.notification {
+  background-color: @shell_bg_solid;
+  color: @shell_fg;
+  border-radius: 10px;
+}
+
+.message-list,
+.message-list-section {
+  background-color: @shell_bg_solid;
+  color: @shell_fg;
+}
+
+/* Dialogs & modal prompts */
+.modal-dialog,
+.dialog {
+  background-color: @shell_bg_solid;
+  color: @shell_fg;
+  border: 1px solid @shell_border;
+  border-radius: 14px;
+  box-shadow: 0 18px 48px @shell_shadow;
+}
+
+.modal-dialog-button,
+.dialog-button {
+  background-color: @shell_hover;
+  color: @shell_fg;
+  border: 1px solid @shell_border;
+  border-radius: 8px;
+  padding: 7px 16px;
+}
+
+.modal-dialog-button:focus,
+.modal-dialog-button:hover,
+.dialog-button:focus,
+.dialog-button:hover {
+  background-color: @shell_accent;
+  color: #ffffff;
+  border-color: @shell_accent;
+}
+
+/* macOS-style easing & transitions -------------------------------------- */
+/* Proximity dock magnification and window genie effects are driven by the
+ * MacBook Animations shell extension; these CSS transitions complement it. */
+
+#panel .panel-button,
+.popup-menu-content,
+.modal-dialog,
+.dialog,
+.search-entry,
+.workspace-thumbnail,
+.window-caption {
+  transition-duration: 180ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.popup-menu-content {
+  transition: opacity 160ms ease, margin-top 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#dash,
+.dash-background {
+  transition: background-color 220ms ease,
+              border-color 220ms ease,
+              box-shadow 220ms ease,
+              padding 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dash-item-container,
+.dash-item {
+  transition-duration: 140ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.overview-controls,
+.workspace-thumbnails {
+  transition: opacity 220ms ease,
+              margin-bottom 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}

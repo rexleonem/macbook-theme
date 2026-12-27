@@ -1,0 +1,278 @@
+/* MacBook theme — GTK 4 / libadwaita override
+ * Installed to ~/.config/gtk-4.0/gtk.css.
+ * Uses prefers-color-scheme so light/dark follow GNOME's color-scheme setting.
+ */
+
+@define-color macbook_accent #007aff;
+@define-color macbook_accent_hover #2891ff;
+@define-color macbook_accent_active #0066d6;
+@define-color macbook_accent_fg #ffffff;
+@define-color macbook_red #ff5f57;
+@define-color macbook_yellow #febc2e;
+@define-color macbook_green #28c840;
+@define-color macbook_red_border #e0443e;
+@define-color macbook_yellow_border #dea123;
+@define-color macbook_green_border #1aab29;
+
+/* Light palette (macOS Sequoia) */
+@define-color window_bg_color #ffffff;
+@define-color view_bg_color #ffffff;
+@define-color headerbar_bg_color #f6f6f7;
+@define-color sidebar_bg_color #ececf0;
+@define-color popover_bg_color #fbfbfd;
+@define-color card_bg_color rgba(0, 0, 0, 0.035);
+@define-color dialog_bg_color #fbfbfd;
+@define-color theme_selected_bg_color #007aff;
+@define-color theme_selected_fg_color #ffffff;
+
+/* Dark palette (macOS Sequoia dark) */
+@media (prefers-color-scheme: dark) {
+  @define-color macbook_accent #0a84ff;
+  @define-color macbook_accent_hover #3399ff;
+  @define-color macbook_accent_active #0066d6;
+  @define-color window_bg_color #1e1e20;
+  @define-color view_bg_color #1c1c1e;
+  @define-color headerbar_bg_color #2c2c2e;
+  @define-color sidebar_bg_color #252527;
+  @define-color popover_bg_color #323235;
+  @define-color card_bg_color rgba(255, 255, 255, 0.06);
+  @define-color dialog_bg_color #323235;
+  @define-color theme_selected_bg_color #0a84ff;
+  @define-color theme_selected_fg_color #ffffff;
+}
+
+/* Global typography & rounding */
+window,
+window.background {
+  font-family: Geist, Inter, "Ubuntu Sans", sans-serif;
+  border-radius: 12px;
+}
+
+label,
+button,
+entry,
+menuitem {
+  font-family: Geist, Inter, "Ubuntu Sans", sans-serif;
+}
+
+/* Header bars */
+headerbar,
+.adw-header-bar {
+  background-color: @headerbar_bg_color;
+  box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.10);
+  min-height: 44px;
+  padding: 4px 8px;
+}
+
+@media (prefers-color-scheme: dark) {
+  headerbar,
+  .adw-header-bar {
+    box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.10);
+  }
+}
+
+headerbar title,
+.adw-header-bar title {
+  font-weight: 600;
+  font-size: 13pt;
+}
+
+/* macOS traffic-light window controls */
+windowcontrols {
+  margin: 0 4px;
+}
+
+windowcontrols button,
+windowcontrols > button {
+  min-width: 13px;
+  min-height: 13px;
+  margin: 0 3.5px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid @macbook_red_border;
+  background: @macbook_red;
+  color: rgba(0, 0, 0, 0.6);
+  box-shadow: none;
+  outline: none;
+  -gtk-icon-shadow: none;
+  transition: background-color 120ms ease;
+}
+
+windowcontrols button image {
+  opacity: 0;
+}
+
+windowcontrols button:hover image {
+  opacity: 0.65;
+}
+
+windowcontrols button:nth-child(1) {
+  background: @macbook_red;
+  border-color: @macbook_red_border;
+}
+
+windowcontrols button:nth-child(2) {
+  background: @macbook_yellow;
+  border-color: @macbook_yellow_border;
+}
+
+windowcontrols button:nth-child(3) {
+  background: @macbook_green;
+  border-color: @macbook_green_border;
+}
+
+windowcontrols button:nth-child(1):hover { background: #ff4b42; }
+windowcontrols button:nth-child(2):hover { background: #feb20c; }
+windowcontrols button:nth-child(3):hover { background: #1fb62f; }
+
+windowcontrols button:active {
+  filter: brightness(0.86);
+}
+
+/* Buttons */
+button {
+  border-radius: 8px;
+  background: @card_bg_color;
+  box-shadow: none;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+@media (prefers-color-scheme: dark) {
+  button {
+    border-color: rgba(255, 255, 255, 0.12);
+  }
+}
+
+button:hover { background: rgba(0, 0, 0, 0.07); }
+button:active { background: rgba(0, 0, 0, 0.12); }
+
+@media (prefers-color-scheme: dark) {
+  button:hover { background: rgba(255, 255, 255, 0.10); }
+  button:active { background: rgba(255, 255, 255, 0.16); }
+}
+
+button.suggested-action,
+button.suggested-action:hover {
+  background: @macbook_accent;
+  color: @macbook_accent_fg;
+  border-color: transparent;
+}
+
+button.suggested-action:hover { background: @macbook_accent_hover; }
+button.suggested-action:active { background: @macbook_accent_active; }
+
+button.destructive-action,
+button.destructive-action:hover {
+  background: #ff3b30;
+  color: #ffffff;
+  border-color: transparent;
+}
+
+/* Entries */
+entry {
+  border-radius: 8px;
+  border: 1px solid rgba(0, 0, 0, 0.16);
+  background: @window_bg_color;
+  box-shadow: none;
+}
+
+entry:focus {
+  border-color: @macbook_accent;
+  box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.28);
+}
+
+@media (prefers-color-scheme: dark) {
+  entry { border-color: rgba(255, 255, 255, 0.16); }
+  entry:focus { box-shadow: 0 0 0 3px rgba(10, 132, 255, 0.35); }
+}
+
+/* Lists, cards & sidebars */
+.adw-action-row,
+.adw-preferences-group,
+.card {
+  border-radius: 10px;
+}
+
+.adw-navigation-view,
+.adw-sidebar,
+.sidebar {
+  background: @sidebar_bg_color;
+}
+
+/* Popovers & menus */
+popover,
+.adw-popover,
+menu,
+tooltip {
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+}
+
+menuitem {
+  border-radius: 6px;
+}
+
+menuitem:hover,
+menuitem:active {
+  background: @macbook_accent;
+  color: @macbook_accent_fg;
+}
+
+/* Switches & sliders */
+switch {
+  background: rgba(0, 0, 0, 0.16);
+  border: none;
+  border-radius: 999px;
+  min-width: 38px;
+  min-height: 22px;
+  box-shadow: none;
+}
+
+switch:checked {
+  background: @macbook_accent;
+}
+
+@media (prefers-color-scheme: dark) {
+  switch { background: rgba(255, 255, 255, 0.18); }
+}
+
+switch slider {
+  background: #ffffff;
+  border: none;
+  border-radius: 50%;
+  min-width: 18px;
+  min-height: 18px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.30);
+}
+
+scale trough {
+  border-radius: 999px;
+  min-height: 4px;
+}
+
+scale highlight {
+  background: @macbook_accent;
+  border-radius: 999px;
+}
+
+/* Thin overlay scrollbars */
+scrollbar {
+  background: transparent;
+}
+
+scrollbar trough {
+  background: transparent;
+  border: none;
+}
+
+scrollbar slider {
+  background: rgba(120, 120, 128, 0.45);
+  border: none;
+  border-radius: 999px;
+  min-width: 7px;
+  min-height: 7px;
+}
+
+scrollbar:hover slider {
+  background: rgba(120, 120, 128, 0.70);
+}

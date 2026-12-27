@@ -1,0 +1,10 @@
+/* MacBook Shell theme — light tokens */
+@define-color shell_bg rgba(246, 246, 249, 0.78);
+@define-color shell_bg_solid #f6f6f9;
+@define-color shell_fg #1d1d1f;
+@define-color shell_dim #6e6e73;
+@define-color shell_border rgba(0, 0, 0, 0.10);
+@define-color shell_hover rgba(255, 255, 255, 0.55);
+@define-color shell_accent #007aff;
+@define-color shell_dock_bg rgba(245, 245, 248, 0.72);
+@define-color shell_shadow rgba(0, 0, 0, 0.22);

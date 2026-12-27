@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.macbook-animations" path="/org/gnome/shell/extensions/macbook-animations/">
+    <key name="dock-magnification" type="b">
+      <default>true</default>
+      <summary>Dock magnification</summary>
+      <description>Enlarge nearby dock icons smoothly like the macOS Dock.</description>
+    </key>
+    <key name="magnification-peak" type="d">
+      <default>1.32</default>
+      <range min="1.0" max="1.7"/>
+      <summary>Peak magnification</summary>
+      <description>Maximum scale applied to the icon under the pointer.</description>
+    </key>
+    <key name="genie-minimize" type="b">
+      <default>true</default>
+      <summary>Genie-style minimize</summary>
+      <description>Animate minimized windows smoothly into their dock icon.</description>
+    </key>
+    <key name="spring-windows" type="b">
+      <default>true</default>
+      <summary>Spring window animations</summary>
+      <description>Use subtle macOS-like scale and fade when windows open or close.</description>
+    </key>
+  </schema>
+</schemalist>
