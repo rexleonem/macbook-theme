@@ -233,6 +233,37 @@
   transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* Immediate hover magnification (works now). Full proximity magnification
+ * activates with the MacBook Animations extension after next login. */
+#dash .overview-tile .overview-icon,
+#dash .show-apps .overview-icon,
+#dashtodockContainer .overview-tile .overview-icon,
+#dashtodockContainer .show-apps .overview-icon {
+  transition-duration: 180ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#dash .dash-item-container:hover .overview-tile .overview-icon,
+#dash .dash-item-container:hover .show-apps .overview-icon,
+#dashtodockContainer .dash-item-container:hover .overview-tile .overview-icon,
+#dashtodockContainer .dash-item-container:hover .show-apps .overview-icon {
+  -st-icon-style: regular;
+}
+
+#dashtodockContainer.bottom .dash-item-container:hover .app-well-app,
+#dashtodockContainer.bottom .dash-item-container:hover .show-apps,
+#dashtodockContainer.bottom .dash-item-container:hover .overview-tile {
+  padding-bottom: 20px;
+  padding-top: 4px;
+}
+
+/* Best-effort icon-size zoom on hover (StIcon reads icon-size from CSS). */
+#dashtodockContainer .dash-item-container:hover .app-well-app StIcon,
+#dashtodockContainer .dash-item-container:hover .show-apps StIcon,
+#dashtodockContainer .show-apps:hover StIcon {
+  icon-size: 58px;
+}
+
 .overview-controls,
 .workspace-thumbnails {
   transition: opacity 220ms ease,

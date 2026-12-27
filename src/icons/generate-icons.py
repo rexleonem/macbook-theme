@@ -12,7 +12,7 @@ def write(rel, content):
 
 
 # Base macOS-like blue folder with a soft gradient and tab
-def folder(inner="", gradient=("68b6ff", "1f7ff5"), open_variant=False):
+def folder(inner="", gradient=("#68b6ff", "#1f7ff5"), open_variant=False):
     c1, c2 = gradient
     back = f"""
     <defs>

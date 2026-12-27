@@ -387,6 +387,29 @@ checkbutton:indeterminate check {
   color: #ffffff;
 }
 
+/* Terminal (GNOME Terminal / VTE) ----------------------------------------- */
+vte-terminal,
+terminal-window vte-terminal {
+  padding: 6px 8px;
+}
+
+terminal-window notebook header,
+terminal-window notebook > header.top {
+  padding: 0 4px;
+}
+
+terminal-window notebook tab {
+  padding: 4px 10px;
+  margin: 0 1px;
+  min-height: 0;
+}
+
+terminal-window headerbar,
+.terminal-window headerbar {
+  padding: 2px 6px;
+  min-height: 0;
+}
+
 /* Sliders, progress & scrollbars ------------------------------------------ */
 
 scale trough {

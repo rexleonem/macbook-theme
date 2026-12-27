@@ -276,3 +276,24 @@ scrollbar slider {
 scrollbar:hover slider {
   background: rgba(120, 120, 128, 0.70);
 }
+
+
+/* Terminal (GNOME Terminal / VTE) ----------------------------------------- */
+window.terminal-window headerbar {
+  padding: 2px 6px;
+  min-height: 0;
+}
+
+vte-terminal {
+  padding: 6px 8px;
+}
+
+window.terminal-window notebook > header {
+  padding: 0 4px;
+}
+
+window.terminal-window notebook > header > tabs > tab {
+  padding: 4px 10px;
+  margin: 0 1px;
+  min-height: 0;
+}
