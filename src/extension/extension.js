@@ -11,6 +11,7 @@ import * as WindowManager from 'resource:///org/gnome/shell/ui/windowManager.js'
 
 const MAG_ANIM_TIME = 150;
 const ORIG = Symbol('macbookAnimationsOriginals');
+const PATCH_FLAG = '_macbookAnimationsPatched';
 
 function findDashDash(actor) {
     if (actor.name === 'dashtodockBox') {
@@ -159,8 +160,9 @@ export default class MacBookAnimationsExtension extends Extension {
 
     _patchWindowManager() {
         const proto = WindowManager.WindowManager.prototype;
-        if (proto[ORIG])
+        if (proto[PATCH_FLAG])
             return;
+        proto[PATCH_FLAG] = this;
         proto[ORIG] = {
             minimize: proto._minimizeWindow,
             map: proto._mapWindow,
@@ -189,6 +191,7 @@ export default class MacBookAnimationsExtension extends Extension {
         proto._mapWindow = orig.map;
         proto._destroyWindow = orig.destroy;
         delete proto[ORIG];
+        delete proto[PATCH_FLAG];
     }
 }
 
